@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/site.config";
+import { formatRupiah } from "@/lib/format";
 
 /**
  * Satu-satunya jalan membuat tautan WhatsApp.
@@ -55,4 +56,34 @@ export function quizWaLink(args: {
   programName: string;
 }): string {
   return buildWaLink(quizWaMessage(args));
+}
+
+/**
+ * Pesan dari kalkulator (PRD 7.3): membawa program, durasi, estimasi total,
+ * tipe kos, dan pilihan makan supaya pemilik kursus tidak perlu menghitung ulang.
+ */
+export function calculatorWaMessage({
+  programName,
+  weeks,
+  total,
+  kos,
+  meal,
+}: {
+  programName: string;
+  weeks: number;
+  total: number;
+  kos: string;
+  meal: string;
+}): string {
+  return `Halo ${siteConfig.brand.name}, saya tertarik program ${programName} selama ${weeks} minggu. Estimasi di web sekitar ${formatRupiah(total)} (termasuk kos ${kos} dan makan ${meal}). Boleh minta info jadwal dan cara daftar?`;
+}
+
+export function calculatorWaLink(args: {
+  programName: string;
+  weeks: number;
+  total: number;
+  kos: string;
+  meal: string;
+}): string {
+  return buildWaLink(calculatorWaMessage(args));
 }

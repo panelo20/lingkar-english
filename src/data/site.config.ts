@@ -40,6 +40,8 @@ export interface SiteConfig {
   costs: {
     kosPerMonth: Record<string, number>;
     mealPerDay: Record<string, number>;
+    /** Pilihan durasi di kalkulator, dalam minggu. Urutan tampil = urutan ini. */
+    weeksOptions: number[];
   };
   dayInLife: {
     time: string;
@@ -145,6 +147,7 @@ export interface SiteConfig {
       countLabel: string;
     };
     calculator: {
+      tag: string;
       title: string;
       sub: string;
       programLabel: string;
@@ -152,6 +155,8 @@ export interface SiteConfig {
       kosLabel: string;
       mealLabel: string;
       durationUnit: string;
+      kosUnit: string;
+      mealUnit: string;
       totalLabel: string;
       breakdownProgram: string;
       breakdownKos: string;
@@ -282,6 +287,7 @@ export const siteConfig = {
       Warung: 40000,
       Catering: 55000,
     },
+    weeksOptions: [2, 4, 8, 12],
   },
 
   dayInLife: [
@@ -537,6 +543,7 @@ export const siteConfig = {
       countLabel: "program",
     },
     calculator: {
+      tag: "Biaya",
       title: "Hitung biaya totalnya dulu",
       sub: "Program, kos, dan makan dijumlahkan supaya tidak ada kejutan di hari pertama.",
       programLabel: "Program",
@@ -544,6 +551,8 @@ export const siteConfig = {
       kosLabel: "Tipe kos",
       mealLabel: "Pilihan makan",
       durationUnit: "minggu",
+      kosUnit: "/bulan",
+      mealUnit: "/hari",
       totalLabel: "Perkiraan total",
       breakdownProgram: "Biaya program",
       breakdownKos: "Kos",

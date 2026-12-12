@@ -1,5 +1,6 @@
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { QuizProvider } from "@/components/quiz/QuizProvider";
+import { CostCalculator } from "@/components/sections/CostCalculator";
 import { DayInLife } from "@/components/sections/DayInLife";
 import { Hero } from "@/components/sections/Hero";
 import { Navbar } from "@/components/sections/Navbar";
@@ -17,6 +18,7 @@ export default function Home() {
           <Hero />
           <Quiz />
           <Programs />
+          <CostCalculator />
           <DayInLife />
           <Testimonials />
         </main>

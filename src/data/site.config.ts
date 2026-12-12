@@ -1,0 +1,524 @@
+/**
+ * Satu-satunya sumber konten untuk seluruh halaman.
+ *
+ * Untuk memakai template ini pada klien baru: ganti nilai di file ini
+ * (nama, nomor WA, program, harga, testimoni, FAQ, warna), lalu ganti
+ * gambar di public/images. Komponen tidak perlu disentuh.
+ *
+ * PENTING: semua nama, harga, testimoni, dan hasil di bawah adalah data
+ * dummy untuk demo. Jangan tayangkan ke publik seolah-olah nyata.
+ */
+
+export interface Program {
+  id: string;
+  name: string;
+  forWho: string;
+  highlights: string[];
+  pricePerWeek: number;
+}
+
+export type DayInLifeIcon =
+  | "sunrise"
+  | "note"
+  | "book"
+  | "chat"
+  | "bowl"
+  | "bike"
+  | "moon";
+
+export interface SiteConfig {
+  brand: {
+    name: string;
+    tagline: string;
+    whatsapp: string;
+    address: string;
+    mapsUrl: string;
+    instagram?: string;
+    tiktok?: string;
+  };
+  programs: Program[];
+  costs: {
+    kosPerMonth: Record<string, number>;
+    mealPerDay: Record<string, number>;
+  };
+  dayInLife: {
+    time: string;
+    title: string;
+    text: string;
+    icon: DayInLifeIcon;
+  }[];
+  testimonials: {
+    quote: string;
+    name: string;
+    city: string;
+    duration: string;
+    result?: string;
+  }[];
+  howToGetThere: {
+    from: string;
+    steps: string[];
+  }[];
+  checklist: string[];
+  faqs: {
+    q: string;
+    a: string;
+  }[];
+  theme: {
+    primary: string;
+    primaryDeep: string;
+    accent: string;
+    background: string;
+    ink: string;
+  };
+  quiz: {
+    title: string;
+    sub: string;
+    questions: {
+      id: "purpose" | "level" | "duration";
+      prompt: string;
+      options: {
+        id: string;
+        label: string;
+      }[];
+    }[];
+    result: {
+      kicker: string;
+      alternativeLabel: string;
+      cta: string;
+      restart: string;
+    };
+  };
+  copy: {
+    nav: {
+      program: string;
+      biaya: string;
+      lokasi: string;
+      faq: string;
+      cta: string;
+      menu: string;
+    };
+    hero: {
+      eyebrow: string;
+      title: string;
+      sub: string;
+      primaryCta: string;
+      secondaryCta: string;
+    };
+    programs: {
+      title: string;
+      sub: string;
+      badge: string;
+      perWeek: string;
+      priceNote: string;
+      highlightsLabel: string;
+    };
+    calculator: {
+      title: string;
+      sub: string;
+      programLabel: string;
+      durationLabel: string;
+      kosLabel: string;
+      mealLabel: string;
+      durationUnit: string;
+      totalLabel: string;
+      breakdownProgram: string;
+      breakdownKos: string;
+      breakdownMeal: string;
+      note: string;
+      cta: string;
+    };
+    dayInLife: {
+      title: string;
+      sub: string;
+    };
+    testimonials: {
+      title: string;
+      sub: string;
+      durationLabel: string;
+      resultLabel: string;
+      videoLabel: string;
+      videoNote: string;
+    };
+    location: {
+      title: string;
+      sub: string;
+      addressLabel: string;
+      mapsCta: string;
+      routesTitle: string;
+      checklistTitle: string;
+    };
+    faq: {
+      title: string;
+      sub: string;
+    };
+    finalCta: {
+      title: string;
+      sub: string;
+      cta: string;
+      note: string;
+    };
+    footer: {
+      note: string;
+      rights: string;
+    };
+  };
+  seo: {
+    title: string;
+    description: string;
+  };
+}
+
+export const siteConfig = {
+  brand: {
+    name: "Lingkar English",
+    tagline: "Kursus bahasa Inggris di Pare, Kediri.",
+    // Format internasional tanpa plus. Ganti dengan nomor klien.
+    whatsapp: "6281234567890",
+    address: "Jl. Anyelir No. 12, Tulungrejo, Pare, Kediri, Jawa Timur 64212",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tulungrejo+Pare+Kediri",
+    instagram: "https://instagram.com/lingkarenglish",
+    tiktok: "https://tiktok.com/@lingkarenglish",
+  },
+
+  programs: [
+    {
+      id: "speaking-intensif",
+      name: "Speaking Intensif",
+      forWho:
+        "Sudah paham grammar dasar, tapi lidahnya masih kaku begitu harus ngobrol.",
+      highlights: [
+        "Kelas maksimal 6 siswa",
+        "Drill bicara dua kali sehari",
+        "Rekaman suara untuk dievaluasi",
+        "Simulasi percakapan harian",
+      ],
+      pricePerWeek: 350000,
+    },
+    {
+      id: "grammar-fondasi",
+      name: "Grammar Fondasi",
+      forWho:
+        "Sering bingung menyusun kalimat sendiri, ingin mulai dari dasar yang rapi.",
+      highlights: [
+        "Mulai dari nol, tanpa asumsi",
+        "Latihan menulis kalimat pendek",
+        "Kuis kecil tiap akhir pekan",
+        "Buku kerja cetak disertakan",
+      ],
+      pricePerWeek: 250000,
+    },
+    {
+      id: "toefl-ielts-prep",
+      name: "TOEFL & IELTS Prep",
+      forWho:
+        "Butuh skor untuk syarat kuliah, beasiswa, atau lamaran kerja.",
+      highlights: [
+        "Strategi per jenis soal",
+        "Try out resmi tiap dua minggu",
+        "Pembahasan kesalahan per bagian",
+        "Target skor ditentukan di awal",
+      ],
+      pricePerWeek: 400000,
+    },
+    {
+      id: "paket-lengkap",
+      name: "Paket Lengkap",
+      forWho:
+        "Mau semua sekaligus: grammar, speaking, dan persiapan tes dalam satu jadwal.",
+      highlights: [
+        "Gabungan tiga program",
+        "Jadwal pagi dan sore",
+        "Pendampingan tutor pribadi",
+        "Evaluasi bulanan tertulis",
+      ],
+      pricePerWeek: 500000,
+    },
+  ],
+
+  costs: {
+    kosPerMonth: {
+      Hemat: 350000,
+      Standar: 600000,
+      Nyaman: 900000,
+    },
+    mealPerDay: {
+      "Masak sendiri": 25000,
+      Warung: 40000,
+      Catering: 55000,
+    },
+  },
+
+  dayInLife: [
+    {
+      time: "05.30",
+      title: "Bangun dan sarapan",
+      text: "Kos ada di radius jalan kaki, jadi pagi tidak perlu buru-buru.",
+      icon: "sunrise",
+    },
+    {
+      time: "06.30",
+      title: "Setoran kosakata",
+      text: "Sepuluh kata baru diuji berpasangan sebelum kelas dimulai.",
+      icon: "note",
+    },
+    {
+      time: "07.30",
+      title: "Kelas inti",
+      text: "Satu kelas maksimal enam orang, semua dapat giliran bicara.",
+      icon: "book",
+    },
+    {
+      time: "10.00",
+      title: "Drill speaking",
+      text: "Berpasangan di teras, topiknya diputar supaya tidak monoton.",
+      icon: "chat",
+    },
+    {
+      time: "12.00",
+      title: "Makan siang",
+      text: "Warung langganan siswa, rata-rata lima belas ribu sepiring.",
+      icon: "bowl",
+    },
+    {
+      time: "15.30",
+      title: "Klub bahasa",
+      text: "Nonton potongan film, lalu bedah ungkapan yang dipakai.",
+      icon: "bike",
+    },
+    {
+      time: "19.30",
+      title: "Review harian",
+      text: "Tutor mencatat kesalahan yang paling sering muncul hari itu.",
+      icon: "moon",
+    },
+  ],
+
+  testimonials: [
+    {
+      quote:
+        "Awalnya saya cuma bisa baca teks Inggris. Minggu ketiga saya sudah berani pesan makan sendiri tanpa mikir panjang.",
+      name: "Nadia P.",
+      city: "Surabaya",
+      duration: "1 bulan",
+      result: "Speaking 4 → 6 (skala internal)",
+    },
+    {
+      quote:
+        "Yang paling kepakai itu drill-nya. Setiap hari dipaksa ngomong, jadi kesalahan saya kelihatan dan langsung dibenerin.",
+      name: "Rizky A.",
+      city: "Malang",
+      duration: "6 minggu",
+      result: "TOEFL ITP 487 → 553",
+    },
+    {
+      quote:
+        "Saya ambil paket lengkap karena mau kerja di kapal. Grammar saya masih amburadul, sekarang minimal tahu kenapa kalimat saya salah.",
+      name: "Bagas W.",
+      city: "Semarang",
+      duration: "2 bulan",
+      result: "Grammar test 42 → 78",
+    },
+  ],
+
+  howToGetThere: [
+    {
+      from: "Surabaya",
+      steps: [
+        "Naik bus jurusan Kediri dari Terminal Purabaya, turun di Terminal Pare (±2,5 jam).",
+        "Dari terminal, naik ojek atau angkudes ke Tulungrejo (±10 menit).",
+        "Markas ada di sisi timur jalan, sebelah warung kopi, papan nama hijau.",
+      ],
+    },
+    {
+      from: "Malang",
+      steps: [
+        "Bus jurusan Kediri dari Terminal Arjosari, turun di Pare (±2 jam).",
+        "Lanjut ojek ke Tulungrejo (±10 menit).",
+        "Kalau berangkat pagi, travel Malang–Pare lebih cepat setengah jam.",
+      ],
+    },
+    {
+      from: "Kediri",
+      steps: [
+        "Dari Terminal Kediri naik bus kecil jurusan Pare (±45 menit).",
+        "Turun di Pasar Pare, lanjut ojek lima menit ke Tulungrejo.",
+      ],
+    },
+  ],
+
+  checklist: [
+    "KTP atau kartu identitas",
+    "Uang tunai untuk biaya minggu pertama",
+    "Buku tulis dan alat tulis",
+    "Jaket tipis, malam di Pare cukup dingin",
+    "Obat pribadi dan masker",
+    "Adaptor dan power bank",
+    "Baju secukupnya untuk 1–2 minggu",
+    "Nomor kontak keluarga untuk keadaan darurat",
+  ],
+
+  faqs: [
+    {
+      q: "Saya belum pernah belajar bahasa Inggris sama sekali, masih bisa?",
+      a: "Bisa. Grammar Fondasi dimulai dari nol: cara baca, lalu menyusun kalimat sederhana. Kalau masih ragu, ikut kuis di atas dulu untuk melihat titik awalnya.",
+    },
+    {
+      q: "Kelasnya berapa orang?",
+      a: "Maksimal enam siswa per kelas supaya semua dapat giliran bicara. Kelas dengan peserta lebih sedikit dibuka kalau kuota masih tersedia.",
+    },
+    {
+      q: "Apakah harga sudah termasuk kos dan makan?",
+      a: "Belum. Harga program hanya biaya belajar. Kos dan makan dihitung terpisah dan bisa diperkirakan lewat kalkulator biaya di halaman ini.",
+    },
+    {
+      q: "Bisa mulai kapan saja?",
+      a: "Kelas dibuka setiap Senin. Kalau datang di tengah minggu, biasanya digabung ke kelas yang sedang berjalan atau menunggu Senin berikutnya.",
+    },
+    {
+      q: "Ada tes penempatan?",
+      a: "Ada, gratis dan singkat sekitar dua puluh menit di hari pertama. Hasilnya menentukan kelas, bukan untuk menyaring peserta.",
+    },
+    {
+      q: "Bisa bayar per minggu?",
+      a: "Bisa. Pembayaran per minggu atau per bulan sama saja, tidak ada biaya tambahan.",
+    },
+    {
+      q: "Bagaimana kalau saya sakit atau tidak bisa hadir?",
+      a: "Kabari tutor di hari yang sama. Sesi yang terlewat bisa diganti di kelas lain dengan level yang sama, maksimal dua kali per bulan.",
+    },
+    {
+      q: "Ada asrama atau kos putri?",
+      a: "Markas tidak menyediakan asrama. Kami punya daftar kos terdekat, termasuk kos putri, yang bisa dikirim lewat WhatsApp.",
+    },
+  ],
+
+  theme: {
+    primary: "#2F5D3A",
+    primaryDeep: "#1F3D27",
+    accent: "#E4B23A",
+    background: "#F7F1E3",
+    ink: "#1C2420",
+  },
+
+  quiz: {
+    title: "Program mana yang cocok buat kamu?",
+    sub: "Tiga pertanyaan singkat. Hasilnya berupa rekomendasi program dan alasan singkatnya.",
+    questions: [
+      {
+        id: "purpose",
+        prompt: "Tujuan utama belajar?",
+        options: [
+          { id: "speaking", label: "Ngobrol lancar" },
+          { id: "toefl", label: "Skor TOEFL/IELTS" },
+          { id: "career", label: "Kuliah atau kerja" },
+          { id: "grammar", label: "Memperbaiki dasar" },
+        ],
+      },
+      {
+        id: "level",
+        prompt: "Level kamu sekarang?",
+        options: [
+          { id: "beginner", label: "Pemula" },
+          { id: "intermediate", label: "Menengah" },
+          { id: "advanced", label: "Lanjut" },
+        ],
+      },
+      {
+        id: "duration",
+        prompt: "Mau belajar berapa lama?",
+        options: [
+          { id: "2w", label: "2 minggu" },
+          { id: "1m", label: "1 bulan" },
+          { id: "2m", label: "2 bulan atau lebih" },
+        ],
+      },
+    ],
+    result: {
+      kicker: "Rekomendasi untuk kamu",
+      alternativeLabel: "Alternatif kedua",
+      cta: "Tanya program ini via WA",
+      restart: "Ulangi kuis",
+    },
+  },
+
+  copy: {
+    nav: {
+      program: "Program",
+      biaya: "Biaya",
+      lokasi: "Lokasi",
+      faq: "FAQ",
+      cta: "Tanya via WA",
+      menu: "Menu",
+    },
+    hero: {
+      eyebrow: "Kampung Inggris, Pare",
+      title: "Belajar ngomong, bukan cuma hafal rumus.",
+      sub: "Kursus bahasa Inggris di Pare untuk yang ingin benar-benar lancar ngobrol. Tiga pertanyaan di bawah sudah cukup untuk tahu program mana yang pas.",
+      primaryCta: "Cari program yang cocok",
+      secondaryCta: "Chat WA",
+    },
+    programs: {
+      title: "Program dan harga",
+      sub: "Harga per minggu, tanpa biaya pendaftaran tersembunyi. Kos dan makan dihitung terpisah.",
+      badge: "Cocok buat kamu",
+      perWeek: "/minggu",
+      priceNote: "Harga per minggu. Bisa dibayar mingguan atau bulanan.",
+      highlightsLabel: "Yang kamu dapat",
+    },
+    calculator: {
+      title: "Hitung biaya totalnya dulu",
+      sub: "Program, kos, dan makan dijumlahkan supaya tidak ada kejutan di hari pertama.",
+      programLabel: "Program",
+      durationLabel: "Durasi",
+      kosLabel: "Tipe kos",
+      mealLabel: "Pilihan makan",
+      durationUnit: "minggu",
+      totalLabel: "Perkiraan total",
+      breakdownProgram: "Biaya program",
+      breakdownKos: "Kos",
+      breakdownMeal: "Makan",
+      note: "Estimasi, bisa berbeda sesuai pilihan dan harga setempat.",
+      cta: "Kirim estimasi ini via WA",
+    },
+    dayInLife: {
+      title: "Sehari di sini",
+      sub: "Bukan brosur. Ini urutan hari yang benar-benar dijalani siswa, dari bangun sampai tidur.",
+    },
+    testimonials: {
+      title: "Kata yang sudah pulang",
+      sub: "Kutipan dari siswa yang sudah menyelesaikan programnya. Nama disingkat sesuai izin mereka.",
+      durationLabel: "Durasi",
+      resultLabel: "Hasil",
+      videoLabel: "Lihat cerita 60 detik",
+      videoNote: "Video dibuka di tab baru, bukan diputar di halaman ini.",
+    },
+    location: {
+      title: "Lokasi dan persiapan",
+      sub: "Alamat, cara sampai, dan barang yang sebaiknya dibawa sebelum berangkat.",
+      addressLabel: "Alamat",
+      mapsCta: "Buka di Google Maps",
+      routesTitle: "Cara ke sini",
+      checklistTitle: "Bawa ini",
+    },
+    faq: {
+      title: "Pertanyaan yang sering masuk",
+      sub: "Kalau jawabannya belum ada di sini, tanya langsung lewat WhatsApp.",
+    },
+    finalCta: {
+      title: "Masih bingung mulai dari mana?",
+      sub: "Kirim pesan singkat berisi tujuan dan durasi belajarmu. Kami balas dengan program yang paling masuk akal, bukan yang paling mahal.",
+      cta: "Tanya via WA",
+      note: "Dibalas pada jam kerja, 08.00–20.00 WIB.",
+    },
+    footer: {
+      note: "Demo template. Nama, harga, dan testimoni di halaman ini adalah contoh.",
+      rights: "Lingkar English",
+    },
+  },
+
+  seo: {
+    title: "Lingkar English — Kursus Bahasa Inggris di Pare, Kediri",
+    description:
+      "Kursus bahasa Inggris di Pare untuk speaking, grammar, dan persiapan TOEFL/IELTS. Cek program yang cocok dan hitung perkiraan biaya kos serta makan.",
+  },
+} satisfies SiteConfig;

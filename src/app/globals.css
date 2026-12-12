@@ -187,6 +187,68 @@
   }
 }
 
+/*
+  Animasi masuk berbasis CSS, bukan JS.
+  Alasan: animasi ini harus tetap menghasilkan halaman yang terbaca
+  walau JavaScript gagal dimuat. Framer Motion dipakai khusus untuk
+  komponen interaktif (kuis, kalkulator).
+*/
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-y, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@layer components {
+  .rise {
+    animation: rise-in 0.7s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* Satu baris judul yang naik dari balik topeng. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    /* ruang ekstra supaya ekor huruf g/y/j tidak terpotong topeng */
+    margin-bottom: -0.14em;
+    padding-bottom: 0.14em;
+  }
+
+  .line-mask > span {
+    display: block;
+    animation: line-up 0.95s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /*
+    Reveal saat scroll. Keadaan tersembunyi hanya aktif kalau JS jalan
+    (kelas .js dipasang di <html>), jadi tanpa JS semua konten tetap tampil.
+  */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(var(--rise-y, 22px));
+  }
+
+  .js .reveal.is-in {
+    animation: rise-in 0.75s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0s);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -199,5 +261,15 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Animasi masuk dimatikan total supaya tidak tertahan di keadaan awal. */
+  .rise,
+  .line-mask > span,
+  .js .reveal,
+  .js .reveal.is-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -8,6 +8,7 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
+  style: ["normal", "italic"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -53,7 +54,20 @@ export default function RootLayout({
       lang="id"
       style={themeVars}
       className={`${fraunces.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/*
+          Menandai bahwa JS aktif sebelum halaman digambar. Dipakai CSS untuk
+          animasi reveal saat scroll; tanpa JS, kelas ini tidak ada dan semua
+          konten tampil biasa.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body className="bg-background text-foreground antialiased">
         {children}
       </body>

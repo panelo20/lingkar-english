@@ -96,13 +96,23 @@ export interface SiteConfig {
       faq: string;
       cta: string;
       menu: string;
+      closeLabel: string;
+      sheetTitle: string;
+      sheetNote: string;
     };
     hero: {
       eyebrow: string;
+      /** Pisahkan baris dengan \n supaya pemenggalan judul disengaja. */
       title: string;
+      /** Satu kata di judul yang dimiringkan, harus ada di dalam title. */
+      accentWord: string;
       sub: string;
       primaryCta: string;
       secondaryCta: string;
+      facts: { value: string; label: string }[];
+      illustrationAlt: string;
+      coords: string;
+      place: string;
     };
     programs: {
       title: string;
@@ -449,13 +459,26 @@ export const siteConfig = {
       faq: "FAQ",
       cta: "Tanya via WA",
       menu: "Menu",
+      closeLabel: "Tutup",
+      sheetTitle: "Isi halaman",
+      sheetNote: "Dibalas 08.00–20.00 WIB.",
     },
     hero: {
       eyebrow: "Kampung Inggris, Pare",
-      title: "Belajar ngomong, bukan cuma hafal rumus.",
+      title: "Belajar ngomong,\nbukan cuma hafal rumus.",
+      accentWord: "ngomong",
       sub: "Kursus bahasa Inggris di Pare untuk yang ingin benar-benar lancar ngobrol. Tiga pertanyaan di bawah sudah cukup untuk tahu program mana yang pas.",
       primaryCta: "Cari program yang cocok",
       secondaryCta: "Chat WA",
+      facts: [
+        { value: "6", label: "siswa per kelas" },
+        { value: "5 mnt", label: "jalan kaki ke kelas" },
+        { value: "07.30", label: "kelas pertama" },
+      ],
+      illustrationAlt:
+        "Ilustrasi garis sepeda di tepi sawah bertingkat dengan matahari sore di belakangnya.",
+      coords: "7,767° S · 112,196° E",
+      place: "Tulungrejo, Pare",
     },
     programs: {
       title: "Program dan harga",

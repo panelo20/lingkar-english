@@ -24,7 +24,7 @@ export function Programs() {
     <section
       id="program"
       aria-labelledby="program-title"
-      className="scroll-mt-24 py-16 md:py-24"
+      className="py-16 md:py-24"
     >
       <div className="shell">
         <SectionHead
@@ -114,7 +114,7 @@ export function Programs() {
                         href={programWaLink(program.name)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex min-h-9 items-center gap-1.5 text-[0.8125rem] font-medium text-paddy underline decoration-paddy/30 decoration-1 underline-offset-4 transition-colors duration-200 hover:decoration-paddy"
+                        className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] font-medium text-paddy underline decoration-paddy/30 decoration-1 underline-offset-4 transition-colors duration-200 hover:decoration-paddy"
                       >
                         {copy.askCta}
                         <ArrowUpRight

@@ -48,7 +48,7 @@ export function Navbar() {
         <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
           <a
             href="#atas"
-            className="flex items-center gap-2.5 rounded-sm py-1 text-foreground"
+            className="flex min-h-11 items-center gap-2.5 rounded-sm py-1 text-foreground"
           >
             <BrandMark className="size-8 shrink-0 text-paddy" />
             <span className="flex flex-col leading-none">

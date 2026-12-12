@@ -142,7 +142,7 @@ export function CostCalculator() {
     <section
       id="biaya"
       aria-labelledby="biaya-title"
-      className="scroll-mt-24 py-16 md:py-24"
+      className="py-16 md:py-24"
     >
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:gap-14">

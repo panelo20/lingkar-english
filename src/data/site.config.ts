@@ -181,18 +181,24 @@ export interface SiteConfig {
       disclaimer: string;
     };
     location: {
+      tag: string;
       title: string;
       sub: string;
       addressLabel: string;
       mapsCta: string;
+      mapNote: string;
       routesTitle: string;
+      fromPrefix: string;
       checklistTitle: string;
     };
     faq: {
+      tag: string;
       title: string;
       sub: string;
+      askCta: string;
     };
     finalCta: {
+      eyebrow: string;
       title: string;
       sub: string;
       cta: string;
@@ -201,6 +207,10 @@ export interface SiteConfig {
     footer: {
       note: string;
       rights: string;
+      contactLabel: string;
+      whatsappLabel: string;
+      instagramLabel: string;
+      tiktokLabel: string;
     };
   };
   seo: {
@@ -577,18 +587,25 @@ export const siteConfig = {
       disclaimer: "Testimoni demo. Untuk klien asli, kutipan dan angka harus dari siswa yang bersangkutan.",
     },
     location: {
+      tag: "Lokasi",
       title: "Lokasi dan persiapan",
       sub: "Alamat, cara sampai, dan barang yang sebaiknya dibawa sebelum berangkat.",
       addressLabel: "Alamat",
       mapsCta: "Buka di Google Maps",
+      mapNote:
+        "Patokan: sisi timur jalan, papan nama hijau. Kalau masih bingung, kirim lokasi lewat WhatsApp.",
       routesTitle: "Cara ke sini",
+      fromPrefix: "Dari",
       checklistTitle: "Bawa ini",
     },
     faq: {
+      tag: "FAQ",
       title: "Pertanyaan yang sering masuk",
       sub: "Kalau jawabannya belum ada di sini, tanya langsung lewat WhatsApp.",
+      askCta: "Tanya lewat WA",
     },
     finalCta: {
+      eyebrow: "Langkah terakhir",
       title: "Masih bingung mulai dari mana?",
       sub: "Kirim pesan singkat berisi tujuan dan durasi belajarmu. Kami balas dengan program yang paling masuk akal, bukan yang paling mahal.",
       cta: "Tanya via WA",
@@ -597,6 +614,10 @@ export const siteConfig = {
     footer: {
       note: "Demo template. Nama, harga, dan testimoni di halaman ini adalah contoh.",
       rights: "Lingkar English",
+      contactLabel: "Kontak",
+      whatsappLabel: "WhatsApp",
+      instagramLabel: "Instagram",
+      tiktokLabel: "TikTok",
     },
   },
 

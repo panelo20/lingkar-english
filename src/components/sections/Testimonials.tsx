@@ -13,7 +13,7 @@ export function Testimonials() {
     <section
       id="testimoni"
       aria-labelledby="testimoni-title"
-      className="scroll-mt-24 py-16 md:py-24"
+      className="py-16 md:py-24"
     >
       <div className="shell">
         <SectionHead

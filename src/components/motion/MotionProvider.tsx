@@ -1,6 +1,6 @@
 "use client";
 
-import { MotionConfig } from "framer-motion";
+import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
@@ -11,7 +11,16 @@ import type { ReactNode } from "react";
  *
  * Dengan "user", transform dan skala dimatikan otomatis, sementara
  * perubahan opacity tetap ada supaya konten tidak pernah tak terlihat.
+ *
+ * `LazyMotion` + `domAnimation` memuat fitur animasi DOM saja (bukan seluruh
+ * mesin gesture/drag/layout), jadi bundle awal jauh lebih kecil. Karena itu
+ * komponen wajib memakai `m.*`, bukan `motion.*`; `strict` akan menegur
+ * kalau ada yang keliru memakainya.
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
 }

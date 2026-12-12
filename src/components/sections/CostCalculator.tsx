@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -236,7 +236,7 @@ export function CostCalculator() {
                   <p className="mt-2 font-heading text-[clamp(2rem,7vw,2.75rem)] leading-none tracking-[-0.03em]">
                     {/* Key berubah = angka baru; transform dimatikan otomatis
                         oleh MotionConfig saat pengguna minta kurangi gerak. */}
-                    <motion.span
+                    <m.span
                       key={cost.total}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -245,7 +245,7 @@ export function CostCalculator() {
                       className="inline-block"
                     >
                       {formatRupiah(cost.total)}
-                    </motion.span>
+                    </m.span>
                   </p>
 
                   <p role="status" aria-live="polite" className="sr-only">

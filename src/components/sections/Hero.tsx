@@ -44,7 +44,7 @@ export function Hero() {
                   key={line}
                   className="line-mask"
                   style={
-                    { "--delay": `${0.1 + index * 0.08}s` } as React.CSSProperties
+                    { "--delay": `${0.04 + index * 0.06}s` } as React.CSSProperties
                   }
                 >
                   <span>{withAccent(line)}</span>
@@ -54,14 +54,14 @@ export function Hero() {
 
             <p
               className="rise mt-6 max-w-[32.5rem] text-[0.975rem] leading-relaxed text-muted-foreground md:text-[1.0625rem]"
-              style={{ "--delay": "0.38s" } as React.CSSProperties}
+              style={{ "--delay": "0.3s" } as React.CSSProperties}
             >
               {hero.sub}
             </p>
 
             <div
               className="rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-              style={{ "--delay": "0.46s" } as React.CSSProperties}
+              style={{ "--delay": "0.36s" } as React.CSSProperties}
             >
               <a
                 href="#kuis"
@@ -87,7 +87,7 @@ export function Hero() {
 
           <div className="lg:mt-1">
             <div
-              className="rise"
+              className="rise-slide"
               style={{ "--delay": "0.24s" } as React.CSSProperties}
             >
               <div className="grain relative mx-auto aspect-[4/5] max-h-[30rem] w-full max-w-[24rem] overflow-hidden rounded-[1.75rem] border border-line bg-paper md:max-h-[34rem] md:max-w-[27rem] lg:aspect-[5/6] lg:max-h-none lg:max-w-none">

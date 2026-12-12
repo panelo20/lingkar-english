@@ -18,13 +18,34 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.seo.title,
+  metadataBase: new URL(siteConfig.seo.url),
+  title: {
+    default: siteConfig.seo.title,
+    // Halaman ini hanya satu, tapi template berguna saat section jadi halaman.
+    template: `%s — ${siteConfig.brand.name}`,
+  },
   description: siteConfig.seo.description,
+  keywords: siteConfig.seo.keywords,
+  applicationName: siteConfig.brand.name,
+  category: "education",
+  alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: siteConfig.brand.name,
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
-    locale: "id_ID",
-    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.seo.title,
+    description: siteConfig.seo.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
 };
 

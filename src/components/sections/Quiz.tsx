@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowLeft, ArrowRight, MessageCircle, RotateCcw } from "lucide-react";
 import { useQuizRecommendation } from "@/components/quiz/QuizProvider";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -148,7 +148,7 @@ export function Quiz() {
 
             <AnimatePresence mode="wait" initial={false}>
               {step === "result" && recommendation && bestProgram ? (
-                <motion.div
+                <m.div
                   key="result"
                   initial={slide}
                   animate={slideIn}
@@ -233,9 +233,9 @@ export function Quiz() {
                       </span>
                     </p>
                   ) : null}
-                </motion.div>
+                </m.div>
               ) : currentQuestion ? (
-                <motion.div
+                <m.div
                   key={currentQuestion.id}
                   initial={slide}
                   animate={slideIn}
@@ -337,7 +337,7 @@ export function Quiz() {
                       </button>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
           </div>

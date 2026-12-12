@@ -35,6 +35,18 @@ export interface SiteConfig {
     mapsUrl: string;
     instagram?: string;
     tiktok?: string;
+    /**
+     * Bagian alamat terstruktur untuk JSON-LD. `address` di atas tetap dipakai
+     * untuk tampilan; kalau salah satunya diubah, ubah yang lain juga.
+     */
+    addressParts?: {
+      locality: string;
+      region: string;
+      postalCode: string;
+      country?: string;
+    };
+    /** Format schema.org, mis. "Mo-Su 08:00-20:00". */
+    openingHours?: string;
   };
   programs: Program[];
   costs: {
@@ -214,8 +226,14 @@ export interface SiteConfig {
     };
   };
   seo: {
+    /** URL produksi tanpa garis miring di akhir. Ganti saat domain klien dipakai. */
+    url: string;
     title: string;
     description: string;
+    keywords: string[];
+    ogAlt: string;
+    /** Teks kecil di bawah judul pada gambar Open Graph. */
+    ogKicker: string;
   };
 }
 
@@ -229,6 +247,13 @@ export const siteConfig = {
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tulungrejo+Pare+Kediri",
     instagram: "https://instagram.com/lingkarenglish",
     tiktok: "https://tiktok.com/@lingkarenglish",
+    addressParts: {
+      locality: "Pare, Kediri",
+      region: "Jawa Timur",
+      postalCode: "64212",
+      country: "ID",
+    },
+    openingHours: "Mo-Su 08:00-20:00",
   },
 
   programs: [
@@ -622,8 +647,20 @@ export const siteConfig = {
   },
 
   seo: {
+    // Placeholder: ganti dengan domain asli sebelum tayang.
+    url: "https://lingkar-english.vercel.app",
     title: "Lingkar English — Kursus Bahasa Inggris di Pare, Kediri",
     description:
       "Kursus bahasa Inggris di Pare untuk speaking, grammar, dan persiapan TOEFL/IELTS. Cek program yang cocok dan hitung perkiraan biaya kos serta makan.",
+    keywords: [
+      "kursus bahasa inggris pare",
+      "kampung inggris pare",
+      "kursus speaking pare",
+      "kursus toefl ielts kediri",
+      "biaya kursus kampung inggris",
+    ],
+    ogAlt:
+      "Lingkar English, kursus bahasa Inggris di Pare, Kediri. Ilustrasi sepeda di tepi sawah.",
+    ogKicker: "Kampung Inggris, Pare · Kediri",
   },
 } satisfies SiteConfig;

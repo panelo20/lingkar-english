@@ -122,18 +122,23 @@
     overflow-x: clip;
   }
 
+  /*
+    Hanya judul utama yang di-balance. `text-wrap: balance` mencoba beberapa
+    susunan baris sebelum memilih satu, dan biayanya menumpuk kalau dipasang
+    di semua heading pada halaman sepanjang ini.
+  */
   h1,
-  h2,
-  h3,
-  h4 {
+  h2 {
     @apply font-heading;
     text-wrap: balance;
   }
 
-  p,
-  li {
+  h3,
+  h4 {
+    @apply font-heading;
     text-wrap: pretty;
   }
+
 
   ::selection {
     background: color-mix(in srgb, var(--accent) 45%, transparent);
@@ -148,6 +153,11 @@
   /* Angka yang berubah (kalkulator) tidak boleh "melompat" lebarnya. */
   [data-numeric] {
     font-variant-numeric: tabular-nums;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
   }
 }
 
@@ -175,15 +185,21 @@
     text-transform: uppercase;
   }
 
-  /* Tekstur kertas: lapisan tipis, tidak menangkap klik. */
+  /*
+    Tekstur kertas: lapisan tipis, tidak menangkap klik.
+    Memakai bitmap kecil (diulang) alih-alih filter SVG feTurbulence, karena
+    filter itu harus dihitung ulang tiap kali elemen dicat dan harganya mahal
+    di ponsel. Efek visualnya sama.
+  */
   .grain::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: multiply;
+    background-image: url("/images/grain.png");
+    background-size: 96px 96px;
+    background-repeat: repeat;
   }
 }
 
@@ -213,9 +229,28 @@
   }
 }
 
+/*
+  Varian tanpa perubahan opacity. Dipakai elemen terbesar di layar pertama
+  (ilustrasi hero): elemen langsung tercat penuh, jadi tidak menunda LCP,
+  sementara gerak naiknya tetap terasa.
+*/
+@keyframes slide-in {
+  from {
+    transform: translateY(var(--rise-y, 18px));
+  }
+  to {
+    transform: none;
+  }
+}
+
 @layer components {
   .rise {
     animation: rise-in 0.7s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .rise-slide {
+    animation: slide-in 0.7s var(--ease-out-soft) both;
     animation-delay: var(--delay, 0s);
   }
 
@@ -230,7 +265,7 @@
 
   .line-mask > span {
     display: block;
-    animation: line-up 0.95s var(--ease-out-soft) both;
+    animation: line-up 0.72s var(--ease-out-soft) both;
     animation-delay: var(--delay, 0s);
   }
 
@@ -265,6 +300,7 @@
 
   /* Animasi masuk dimatikan total supaya tidak tertahan di keadaan awal. */
   .rise,
+  .rise-slide,
   .line-mask > span,
   .js .reveal,
   .js .reveal.is-in {

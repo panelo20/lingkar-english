@@ -34,6 +34,20 @@ export function Reveal({
       return;
     }
 
+    /*
+      Cadangan untuk elemen yang sudah terlihat saat halaman dimuat
+      (mis. pengguna membuka tautan #sehari): IntersectionObserver hanya
+      memanggil callback saat status berubah, jadi kalau elemen sudah
+      terlihat penuh sejak awal, tidak ada callback sama sekali.
+    */
+    const rect = node.getBoundingClientRect();
+    const alreadyVisible =
+      rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    if (alreadyVisible) {
+      node.classList.add("is-in");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

@@ -21,3 +21,11 @@ export function generalWaMessage(): string {
 export function generalWaLink(): string {
   return buildWaLink(generalWaMessage());
 }
+
+export function programWaMessage(programName: string): string {
+  return `Halo ${siteConfig.brand.name}, saya mau tanya program ${programName}. Apakah masih ada kelas yang bisa saya ikuti, dan kapan jadwal terdekatnya?`;
+}
+
+export function programWaLink(programName: string): string {
+  return buildWaLink(programWaMessage(programName));
+}

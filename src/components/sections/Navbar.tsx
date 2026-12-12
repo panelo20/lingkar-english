@@ -39,8 +39,10 @@ export function Navbar() {
     <header className="sticky top-0 z-40">
       <div
         className={cn(
-          "border-b bg-background/80 backdrop-blur-md transition-colors duration-300",
-          scrolled ? "border-line" : "border-transparent",
+          "border-b backdrop-blur-md transition-colors duration-300",
+          scrolled
+            ? "border-line bg-background/95"
+            : "border-transparent bg-background/75",
         )}
       >
         <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">

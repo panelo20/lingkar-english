@@ -53,6 +53,11 @@ export interface SiteConfig {
     city: string;
     duration: string;
     result?: string;
+    /**
+     * Tautan video pendek. Kosongkan kalau belum ada rekaman dari klien —
+     * komponen tidak akan menampilkan slot kosong atau thumbnail palsu.
+     */
+    videoUrl?: string;
   }[];
   howToGetThere: {
     from: string;
@@ -115,12 +120,15 @@ export interface SiteConfig {
       place: string;
     };
     programs: {
+      tag: string;
       title: string;
       sub: string;
       badge: string;
       perWeek: string;
       priceNote: string;
       highlightsLabel: string;
+      askCta: string;
+      countLabel: string;
     };
     calculator: {
       title: string;
@@ -138,16 +146,20 @@ export interface SiteConfig {
       cta: string;
     };
     dayInLife: {
+      tag: string;
       title: string;
       sub: string;
+      note: string;
     };
     testimonials: {
+      tag: string;
       title: string;
       sub: string;
       durationLabel: string;
       resultLabel: string;
       videoLabel: string;
       videoNote: string;
+      disclaimer: string;
     };
     location: {
       title: string;
@@ -481,12 +493,15 @@ export const siteConfig = {
       place: "Tulungrejo, Pare",
     },
     programs: {
+      tag: "Program",
       title: "Program dan harga",
       sub: "Harga per minggu, tanpa biaya pendaftaran tersembunyi. Kos dan makan dihitung terpisah.",
       badge: "Cocok buat kamu",
       perWeek: "/minggu",
       priceNote: "Harga per minggu. Bisa dibayar mingguan atau bulanan.",
       highlightsLabel: "Yang kamu dapat",
+      askCta: "Tanya program ini",
+      countLabel: "program",
     },
     calculator: {
       title: "Hitung biaya totalnya dulu",
@@ -504,16 +519,20 @@ export const siteConfig = {
       cta: "Kirim estimasi ini via WA",
     },
     dayInLife: {
+      tag: "Rutinitas",
       title: "Sehari di sini",
       sub: "Bukan brosur. Ini urutan hari yang benar-benar dijalani siswa, dari bangun sampai tidur.",
+      note: "Jam bisa bergeser sedikit mengikuti jadwal kelas.",
     },
     testimonials: {
+      tag: "Testimoni",
       title: "Kata yang sudah pulang",
       sub: "Kutipan dari siswa yang sudah menyelesaikan programnya. Nama disingkat sesuai izin mereka.",
       durationLabel: "Durasi",
       resultLabel: "Hasil",
       videoLabel: "Lihat cerita 60 detik",
       videoNote: "Video dibuka di tab baru, bukan diputar di halaman ini.",
+      disclaimer: "Testimoni demo. Untuk klien asli, kutipan dan angka harus dari siswa yang bersangkutan.",
     },
     location: {
       title: "Lokasi dan persiapan",

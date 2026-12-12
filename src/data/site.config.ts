@@ -76,8 +76,17 @@ export interface SiteConfig {
     ink: string;
   };
   quiz: {
+    tag: string;
     title: string;
     sub: string;
+    progressLabel: string;
+    resultStepLabel: string;
+    backLabel: string;
+    nextLabel: string;
+    seeResultLabel: string;
+    selectHint: string;
+    resultAnnounce: string;
+    summaryLabel: string;
     questions: {
       id: "purpose" | "level" | "duration";
       prompt: string;
@@ -92,6 +101,11 @@ export interface SiteConfig {
       cta: string;
       restart: string;
     };
+    /**
+     * Alasan satu kalimat per program. `{purpose}`, `{level}`, dan
+     * `{duration}` diganti label jawaban yang dipilih pengguna.
+     */
+    reasons: Record<string, string>;
   };
   copy: {
     nav: {
@@ -423,8 +437,17 @@ export const siteConfig = {
   },
 
   quiz: {
+    tag: "Kuis",
     title: "Program mana yang cocok buat kamu?",
     sub: "Tiga pertanyaan singkat. Hasilnya berupa rekomendasi program dan alasan singkatnya.",
+    progressLabel: "Pertanyaan {current} dari {total}",
+    resultStepLabel: "Hasil",
+    backLabel: "Kembali",
+    nextLabel: "Lanjut",
+    seeResultLabel: "Lihat hasil",
+    selectHint: "Pilih satu jawaban dulu untuk lanjut.",
+    resultAnnounce: "Rekomendasi program: {program}",
+    summaryLabel: "Jawabanmu",
     questions: [
       {
         id: "purpose",
@@ -460,6 +483,16 @@ export const siteConfig = {
       alternativeLabel: "Alternatif kedua",
       cta: "Tanya program ini via WA",
       restart: "Ulangi kuis",
+    },
+    reasons: {
+      "speaking-intensif":
+        "Karena tujuanmu {purpose} di level {level}, porsi latihan bicara dua kali sehari paling cepat terasa dalam {duration}.",
+      "grammar-fondasi":
+        "Kamu memilih {purpose} dengan level {level}. Merapikan fondasi lebih dulu membuat latihan berikutnya jauh lebih mudah, termasuk dalam {duration}.",
+      "toefl-ielts-prep":
+        "Tujuanmu {purpose} paling dekat dengan latihan format tes. Di level {level}, {duration} cukup untuk membiasakan jenis soal dan menaikkan skor.",
+      "paket-lengkap":
+        "Karena tujuanmu {purpose} dan levelmu {level}, menggabungkan grammar, speaking, dan persiapan tes dalam {duration} menghindari pindah-pindah program.",
     },
   },
 

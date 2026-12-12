@@ -29,3 +29,30 @@ export function programWaMessage(programName: string): string {
 export function programWaLink(programName: string): string {
   return buildWaLink(programWaMessage(programName));
 }
+
+/**
+ * Pesan dari hasil kuis (PRD 7.3): membawa tujuan, level, durasi, dan
+ * rekomendasi program supaya pemilik kursus tidak perlu bertanya ulang.
+ */
+export function quizWaMessage({
+  purpose,
+  level,
+  duration,
+  programName,
+}: {
+  purpose: string;
+  level: string;
+  duration: string;
+  programName: string;
+}): string {
+  return `Halo ${siteConfig.brand.name}, hasil kuis saya: tujuan ${purpose}, level ${level}, durasi ${duration}. Rekomendasi: ${programName}. Boleh dijelaskan lebih lanjut?`;
+}
+
+export function quizWaLink(args: {
+  purpose: string;
+  level: string;
+  duration: string;
+  programName: string;
+}): string {
+  return buildWaLink(quizWaMessage(args));
+}

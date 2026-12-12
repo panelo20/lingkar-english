@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useQuizRecommendation } from "@/components/quiz/QuizProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { siteConfig } from "@/data/site.config";
@@ -10,11 +13,12 @@ import { programWaLink } from "@/lib/whatsapp";
  * Program dan harga, disusun sebagai daftar harga ala papan warung:
  * satu baris per program, garis rambut sebagai pemisah, harga di kanan.
  *
- * `recommendedId` diisi oleh hasil kuis (Fase 3). Selama kosong, tidak ada
- * baris yang ditandai.
+ * Baris yang ditandai "Cocok buat kamu" berasal dari hasil kuis
+ * (lihat QuizProvider). Selama kuis belum diisi, tidak ada yang ditandai.
  */
-export function Programs({ recommendedId }: { recommendedId?: string }) {
+export function Programs() {
   const copy = siteConfig.copy.programs;
+  const recommendedId = useQuizRecommendation()?.recommendedId ?? null;
 
   return (
     <section

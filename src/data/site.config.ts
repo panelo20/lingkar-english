@@ -142,10 +142,14 @@ export interface SiteConfig {
       sub: string;
       primaryCta: string;
       secondaryCta: string;
-      facts: { value: string; label: string }[];
-      illustrationAlt: string;
-      coords: string;
-      place: string;
+      /**
+       * Bukti sosial di bawah tombol. `avatars` hanya inisial; komponen yang
+       * menggambar lingkarannya, jadi tidak butuh berkas foto.
+       */
+      rating: { score: string; count: string; avatars: string[] };
+      /** Tiga janji singkat, ditampilkan dengan tanda centang. */
+      benefits: string[];
+      heroImageAlt: string;
     };
     programs: {
       tag: string;
@@ -553,18 +557,21 @@ export const siteConfig = {
       eyebrow: "Kampung Inggris, Pare",
       title: "Belajar ngomong,\nbukan cuma hafal rumus.",
       accentWord: "ngomong",
-      sub: "Kursus bahasa Inggris di Pare untuk yang ingin benar-benar lancar ngobrol. Tiga pertanyaan di bawah sudah cukup untuk tahu program mana yang pas.",
-      primaryCta: "Cari program yang cocok",
-      secondaryCta: "Chat WA",
-      facts: [
-        { value: "6", label: "siswa per kelas" },
-        { value: "5 mnt", label: "jalan kaki ke kelas" },
-        { value: "07.30", label: "kelas pertama" },
+      sub: "Kursus bahasa Inggris di Pare untuk yang ingin benar-benar lancar ngobrol. Kelas kecil, tutor yang mengejar kesalahanmu, dan jadwal yang jelas sejak hari pertama.",
+      primaryCta: "Daftar sekarang",
+      secondaryCta: "Cari program yang cocok",
+      rating: {
+        score: "4,9/5",
+        count: "dari 1.200+ ulasan siswa",
+        avatars: ["NP", "RA", "BW"],
+      },
+      benefits: [
+        "Tutor bersertifikat",
+        "Kelas maksimal 6 siswa",
+        "Tes penempatan gratis",
       ],
-      illustrationAlt:
-        "Ilustrasi garis sepeda di tepi sawah bertingkat dengan matahari sore di belakangnya.",
-      coords: "7,767° S · 112,196° E",
-      place: "Tulungrejo, Pare",
+      heroImageAlt:
+        "Dua siswa tersenyum sambil mengacungkan jempol di depan laptop dan buku catatan, dengan balon percakapan berbahasa Inggris di sekitarnya.",
     },
     programs: {
       tag: "Program",

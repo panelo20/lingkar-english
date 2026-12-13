@@ -23,6 +23,15 @@ export function generalWaLink(): string {
   return buildWaLink(generalWaMessage());
 }
 
+/** Tombol "Daftar sekarang": niatnya mendaftar, bukan sekadar bertanya. */
+export function enrollWaMessage(): string {
+  return `Halo ${siteConfig.brand.name}, saya mau daftar kursus. Boleh dikirim info program, jadwal terdekat, dan cara pendaftarannya?`;
+}
+
+export function enrollWaLink(): string {
+  return buildWaLink(enrollWaMessage());
+}
+
 export function programWaMessage(programName: string): string {
   return `Halo ${siteConfig.brand.name}, saya mau tanya program ${programName}. Apakah masih ada kelas yang bisa saya ikuti, dan kapan jadwal terdekatnya?`;
 }
